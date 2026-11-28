@@ -1,0 +1,19 @@
+{
+  "name": "maurya-tent-house-admin",
+  "version": "1.0.0",
+  "description": "Hindi-first Admin Panel for Maurya Tent House using Node.js, Express, and SQLite",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

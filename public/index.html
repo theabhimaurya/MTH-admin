@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मौर्य टेंट हाउस — एडमिन पैनल</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login Screen -->
+  <section id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="brand-badge">🎪</div>
+      <h1>मौर्य टेंट हाउस</h1>
+      <p class="login-subtitle">प्रबंधन एवं बिलिंग एडमिन पैनल</p>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <div class="field">
+          <label for="login-username">यूज़रनेम (Username)</label>
+          <input id="login-username" type="text" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="login-password">पासवर्ड (Password)</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••" required />
+            <button type="button" id="toggle-login-pass" class="btn-icon" title="पासवर्ड देखें">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">लॉगिन करें</button>
+      </form>
+      <p class="login-hint">डिफ़ॉल्ट लॉगिन: <code>admin</code> / <code>maurya1234</code></p>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile/Tablet Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🎪</div>
+        <div>
+          <div id="sidebar-shop-name" class="sidebar-title">मौर्य टेंट हाउस</div>
+          <div class="sidebar-sub">एडमिन पैनल</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="मुख्य नेविगेशन">
+        <button class="nav-item active" data-view="dashboard">🏠 <span>मुख्य पन्ना</span></button>
+        <button class="nav-item" data-view="bookings">📅 <span>बुकिंग</span></button>
+        <button class="nav-item" data-view="invoices">🧾 <span>बिल / रसीद</span></button>
+        <button class="nav-item" data-view="items">⛺ <span>सामान व स्टॉक</span></button>
+        <button class="nav-item" data-view="categories">🗂️ <span>श्रेणियाँ</span></button>
+        <button class="nav-item" data-view="event-types">🎉 <span>कार्यक्रम प्रकार</span></button>
+        <button class="nav-item" data-view="customers">👥 <span>ग्राहक</span></button>
+        <button class="nav-item" data-view="reports">📊 <span>रिपोर्ट</span></button>
+        <button class="nav-item" data-view="settings">⚙️ <span>दुकान की जानकारी</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-pill">
+          <span class="admin-avatar">👤</span>
+          <div>
+            <div id="admin-name-label" class="admin-name">एडमिन</div>
+            <div class="admin-role">प्रबंधक</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-block">🚪 लॉगआउट</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="btn-icon menu-toggle" aria-label="मेनू खोलें">☰</button>
+          <div>
+            <h2 id="page-title" class="page-title">मुख्य पन्ना</h2>
+            <div id="topbar-date" class="topbar-date"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="quick-new-booking" class="btn btn-secondary">➕ नई बुकिंग</button>
+          <button id="quick-new-invoice" class="btn btn-primary">🧾 नया बिल</button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">शीर्षक</h3>
+        <button id="modal-close-btn" class="btn-icon" aria-label="बंद करें">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Visual Item Picker (सामान चुनें + आपका कार्ट) -->
+  <div id="item-picker-overlay" class="item-picker-overlay hidden" role="dialog" aria-modal="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
